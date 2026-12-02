@@ -16,15 +16,15 @@ login, image storage and payment functions. Deploys to Vercel as a static site.
 
 ```bash
 pnpm install
-cp .env.example .env     # the two values are already filled in for the Mosho Event Global project
 pnpm dev                 # http://localhost:3000
 ```
 
 ## Deploy to Vercel
 
 1. Import this repo in Vercel. Leave the root directory as it is. `vercel.json` sets the build.
-2. Add two environment variables (Settings, Environment Variables), using the values in `.env.example`:
-   `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`.
+2. Nothing to configure for Supabase: the project address and public key are built into the site
+   (`client/src/lib/supabase.ts`). To point at a different project, set `VITE_SUPABASE_URL` and
+   `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel (Settings, Environment Variables).
 3. In Supabase, open Authentication, then URL Configuration, and set **Site URL** to your Vercel address. Add the same
    address under **Redirect URLs**. Without this, email confirmation links won't return to your site.
 
@@ -45,10 +45,8 @@ Sign-in, sign-up, "Resend confirmation email" and "Forgot your password?" are bu
 Vercel's website doesn't accept zip uploads. Use either way:
 
 - **Command line (uses the zip directly):** unzip, open a terminal in the folder, then run
-  `npx vercel` (first deploy) and `npx vercel --prod` (live). When asked, add the two `VITE_` variables from `.env.example`.
+  `npx vercel` (first deploy) and `npx vercel --prod` (live).
 - **GitHub:** push the folder to a repository and import it at vercel.com/new.
-
-Then add the two `VITE_` variables in Vercel (Settings, Environment Variables) if you haven't already.
 
 ## Deploy the payment functions
 

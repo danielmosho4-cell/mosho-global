@@ -1,7 +1,10 @@
 import { createClient } from "@supabase/supabase-js";
 
-const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined;
+// These two values are public by design (they ship to every visitor's browser; Row Level Security
+// protects the data), so they are built in as defaults. Set VITE_SUPABASE_URL and
+// VITE_SUPABASE_PUBLISHABLE_KEY to point the site at a different Supabase project.
+const url = (import.meta.env.VITE_SUPABASE_URL as string | undefined) || "https://ibvikjvicvbxgydynlir.supabase.co";
+const key = (import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined) || "sb_publishable_Zo6aHM1_e5GP8ZC8Gt00Dg_DKjwdm4x";
 
 export const isConfigured = Boolean(url && key);
 
