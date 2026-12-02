@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link, useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
+import { whatsappLink } from "@/lib/contact";
 import { supabase } from "@/lib/supabase";
 
 function NavLink({ href, children }: { href: string; children: ReactNode }) {
@@ -43,7 +44,15 @@ export default function Layout({ children }: { children: ReactNode }) {
       </header>
       <main className="wrap">{children}</main>
       <footer className="site-footer">
-        <div className="wrap">Mosho Global. Prices in Nigerian naira. Event times shown in Lagos time.</div>
+        <div className="wrap">
+          <p>
+            Need help with a ticket?{" "}
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" style={{ fontWeight: 700 }}>
+              Chat with us on WhatsApp
+            </a>
+          </p>
+          <p style={{ marginTop: 6 }}>Mosho Global. Prices in Nigerian naira. Event times shown in Lagos time.</p>
+        </div>
       </footer>
     </>
   );

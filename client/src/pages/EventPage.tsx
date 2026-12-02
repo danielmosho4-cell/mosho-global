@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useLocation } from "wouter";
 import { useAuth } from "@/lib/auth";
+import { whatsappLink } from "@/lib/contact";
 import { dateLong, naira, remaining } from "@/lib/format";
 import { functionError, supabase } from "@/lib/supabase";
 import type { EventWithTypes, TicketType } from "@/lib/types";
@@ -138,6 +139,12 @@ export default function EventPage({ slug }: { slug: string }) {
         )}
         <p className="hint" style={{ marginTop: 10 }}>
           Tickets are held for you for 15 minutes while you pay.
+        </p>
+        <p className="hint" style={{ marginTop: 6 }}>
+          Questions?{" "}
+          <a href={whatsappLink(`Hello, I have a question about "${event.title}".`)} target="_blank" rel="noopener noreferrer">
+            Ask on WhatsApp
+          </a>
         </p>
       </aside>
     </div>
